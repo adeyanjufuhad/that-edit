@@ -13,7 +13,7 @@ It's a small web app you install on your phone. No account, no ads, no tracking,
 
 ## Install
 
-Open the site in Chrome on Android and choose **Install app**. That is what adds it to the share menu.
+Open [that-edit.vercel.app](https://that-edit.vercel.app) in Chrome on Android and choose **Install app**. That is what adds it to the share menu.
 
 iPhones don't let web apps into the share menu. You can still copy a link in TikTok and paste it in.
 
