@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractLink, parseTikTok } from '../public/lib/links.js';
+import { extractLink, parseTikTok, playerProblem } from '../public/lib/links.js';
 import { GET, resolveShortLink } from '../api/resolve.js';
 
 const VIDEO = 'https://www.tiktok.com/@some.user/video/7202006587920207146';
@@ -50,6 +50,12 @@ test('never follows a redirect away from TikTok, or loops forever', async () => 
   assert.equal(calls, 1);
   assert.equal(await resolveShortLink('https://vm.tiktok.com/a/', async () => redirectTo('https://vm.tiktok.com/a/')), null);
   assert.equal(await resolveShortLink('https://vm.tiktok.com/a/', async () => redirectTo()), null);
+});
+
+test('only blames the video when TikTok says it is missing', () => {
+  assert.match(playerProblem(1001), /private or deleted/);
+  assert.match(playerProblem(2005), /Try again later/); // too many requests
+  assert.equal(playerProblem(3002), null);
 });
 
 test('the endpoint refuses anything that is not TikTok', async () => {

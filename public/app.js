@@ -1,4 +1,4 @@
-import { extractLink, parseTikTok, playerUrl } from './lib/links.js';
+import { extractLink, parseTikTok, playerProblem, playerUrl } from './lib/links.js';
 import { VERSIONS, buildQuery, detectVersion, findTracks, searchLinks } from './lib/search.js';
 import { createStore } from './lib/store.js';
 
@@ -7,7 +7,6 @@ const store = createStore(localStorage);
 const audio = new Audio();
 const TIKTOK = 'https://www.tiktok.com';
 const PLAYING = 1;
-const AUTOPLAY_BLOCKED = 3002;
 let slowPlayer;
 let openKey = null;
 let search = null;
@@ -111,10 +110,11 @@ addEventListener('message', ({ origin, source, data }) => {
   if (data.type === 'onPlayerReady') {
     clearTimeout(slowPlayer);
     playerStatus('');
-  } else if (data.type === 'onPlayerError' && data.value?.errorCode !== AUTOPLAY_BLOCKED) {
+  } else if (data.type === 'onPlayerError') {
     clearTimeout(slowPlayer);
-    playerStatus('TikTok can’t play this video here. It may be private or deleted.');
+    playerStatus(playerProblem(data.value?.errorCode) ?? '');
   } else if (data.type === 'onStateChange' && data.value === PLAYING) {
+    playerStatus('');
     stopPreview();
   }
 });

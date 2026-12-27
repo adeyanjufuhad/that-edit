@@ -69,3 +69,10 @@ function readSlug(slug) {
 export function playerUrl(id) {
   return `https://www.tiktok.com/player/v1/${id}?music_info=1&description=1&loop=1&rel=0`;
 }
+
+/** What to say when TikTok's player reports a problem. Null means carry on. */
+export function playerProblem(errorCode) {
+  if (errorCode === 3002) return null; // autoplay was blocked: tapping play still works
+  if (errorCode === 1001) return 'TikTok can’t find this video. It may be private or deleted.';
+  return 'TikTok’s player is having trouble. Try again later, or open the video in TikTok.';
+}
