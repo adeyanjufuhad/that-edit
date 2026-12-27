@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>That Edit</title>
+  <meta name="description" content="Share a TikTok, find the actual edit you heard.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e8ecf8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17123f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="modulepreload" href="/lib/links.js">
+  <link rel="modulepreload" href="/lib/search.js">
+  <link rel="modulepreload" href="/lib/store.js">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main id="library">
+    <header class="top">
+      <h1 tabindex="-1">That Edit</h1>
+      <button id="install" class="button" type="button" hidden>Install</button>
+    </header>
+
+    <form id="add" class="add">
+      <label for="link">TikTok link</label>
+      <div class="add-row">
+        <input id="link" name="link" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="Paste a link">
+        <button class="button strong" type="submit">Save</button>
+      </div>
+      <p id="add-error" class="error" role="alert"></p>
+    </form>
+
+    <ul id="sounds" class="sounds"></ul>
+
+    <section id="empty" class="empty" hidden>
+      <h2>No sounds saved yet</h2>
+      <ol>
+        <li>Install this app from your browser menu.</li>
+        <li>In TikTok, tap Share on a video, then More.</li>
+        <li>Pick That Edit. The sound is saved here.</li>
+      </ol>
+    </section>
+  </main>
+
+  <main id="sound" hidden>
+    <header class="top">
+      <a class="button" href="#">Library</a>
+      <button id="remove" class="button" type="button">Remove</button>
+    </header>
+
+    <h1 id="sound-title" class="spine" tabindex="-1"><span class="stretch"></span></h1>
+
+    <div id="player" class="player"></div>
+
+    <form id="find" class="details">
+      <label for="name">Song name</label>
+      <input id="name" name="name" type="text" autocomplete="off" enterkeyhint="search" aria-describedby="name-hint">
+      <p id="name-hint" class="hint">TikTok shows it at the bottom of the video. Add the artist if you know it.</p>
+
+      <fieldset>
+        <legend>Which edit is it?</legend>
+        <div id="versions" class="versions"></div>
+      </fieldset>
+
+      <button class="button strong wide" type="submit">Find full version</button>
+    </form>
+
+    <section id="results" class="results" aria-live="polite"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+  <noscript>That Edit needs JavaScript to save and play sounds.</noscript>
+</body>
+</html>
